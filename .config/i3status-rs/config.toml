@@ -1,0 +1,39 @@
+# i3status-rs config - SGI Indigo theme
+# colours come from the bar { colors {} } block in the i3 config
+
+[theme]
+theme = "native"
+
+[theme.overrides]
+warning_fg = "#2b3140"
+warning_bg = "#c9a96e"
+critical_fg = "#2b3140"
+critical_bg = "#c47a6e"
+
+# Network status
+[[block]]
+block = "net"
+device = "eno1"
+format = " ETH $ip "
+interval = 5
+
+# RAM usage
+[[block]]
+block = "memory"
+format = " RAM $mem_used / $mem_total "
+interval = 5
+
+# Sound
+[[block]]
+block = "sound"
+driver = "auto"
+step_width = 5
+format = " VOL $volume "
+
+# time/date with seconds
+[[block]]
+block = "time"
+interval = 1
+[block.format]
+full = " $timestamp.datetime(f:'%a %d %b %H:%M:%S') "
+short = " $timestamp.datetime(f:'%H:%M:%S') "

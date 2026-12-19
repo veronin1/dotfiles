@@ -1,0 +1,71 @@
+/* rofi - SGI Indigo theme */
+
+* {
+    bg:      #2b3140;
+    bg-alt:  #3d4558;
+    fg:      #e6dfcc;
+    dim:     #7a8296;
+    sel:     #6b7fa8;
+    selfg:   #f0ead8;
+    gold:    #c9a96e;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 600px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @sel;
+    border-radius: 0;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+/* styled like a focused i3 titlebar */
+inputbar {
+    background-color: @sel;
+    text-color: @selfg;
+    padding: 4px 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @selfg;
+    margin: 0 8px 0 0;
+}
+
+entry {
+    text-color: @selfg;
+    placeholder: "";
+}
+
+listview {
+    lines: 10;
+    padding: 4px;
+    scrollbar: false;
+    background-color: @bg;
+}
+
+element {
+    padding: 3px 6px;
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color: @gold;
+}
+
+element-icon {
+    size: 1em;
+    margin: 0 6px 0 0;
+    background-color: inherit;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+}
