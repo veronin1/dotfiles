@@ -1,78 +1,39 @@
-;;; init.el
+;;; init.el -*- lexical-binding: t; -*-
+;; Requires Emacs 29 or newer.
 
-;; disable toolbar GUI initialization
-(add-to-list 'default-frame-alist '(tool-bar-lines . 0))
-(add-to-list 'default-frame-alist '(menu-bar-lines . 0))
-(add-to-list 'default-frame-alist '(vertical-scroll-bars . nil))
-
-(setq tool-bar-mode nil)
-
-;; delay gc
-(setq gc-cons-threshold 100000000) ;; 100mb
-(add-hook 'emacs-startup-hook
-          (lambda () (setq gc-cons-threshold 800000)))
-
-(setq initial-buffer-choice "~")
-
-;; load packages
-(add-hook 'emacs-startup-hook
-          (lambda ()
-            (load (expand-file-name "packages.el" user-emacs-directory))))
-
-;; ui
-(column-number-mode 1)
-
-;; highlight matching parenthesis
-(show-paren-mode 1)
-(setq show-paren-delay 0)
-
-;; line numbers
-(setq display-line-numbers-type 'relative)
-(global-display-line-numbers-mode 1)
-
-;; default font size (20pt)
-(add-hook 'emacs-startup-hook
-          (lambda ()
-            (when (display-graphic-p)
-              (set-face-attribute 'default nil :family "Fira Code" :height 200))))
-
-
-;; Disable splash screen and startup message
 (setq inhibit-startup-screen t
-      initial-scratch-message nil)
-
-;; disable the annoying bell
-(setq ring-bell-function 'ignore)
-
-;; smooth scrolling
-(setq scroll-step 1
-      scroll-conservatively 10000)
-
-;; disable backup files and .#lock files
-(setq auto-save-default t
+      initial-scratch-message nil
+      initial-buffer-choice (expand-file-name "~/")
+      ring-bell-function 'ignore
+      show-paren-delay 0
+      scroll-step 1
+      scroll-conservatively 10000
+      auto-save-default t
       make-backup-files nil
-      create-lockfiles nil)
+      create-lockfiles nil
+      display-line-numbers-type 'relative
+      read-process-output-max (* 1024 1024))
 
-;; spaces instead of tabs
 (setq-default indent-tabs-mode nil
               tab-width 4)
 
-;; auto clang-format on save for c/c++ buffers
-(defun my/clang-format-buffer ()
-  "Format the current buffer with clang-format if it's C/C++."
-  (when (derived-mode-p 'c-mode 'c++-mode)
-    (clang-format-buffer)))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(custom-safe-themes
-   '("ee447a6dd4b28851f7cd66f881396ef7cc2169a55d5292fd727f4d3ce783a1ec"
-     default)))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- )
+(column-number-mode 1)
+(show-paren-mode 1)
+(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+
+;; Keep settings written by Customize separate.
+(setq custom-file
+      (expand-file-name "custom.el" user-emacs-directory))
+(load custom-file 'noerror 'nomessage)
+
+(load (expand-file-name "packages.el" user-emacs-directory)
+      nil 'nomessage)
+(setq dired-listing-switches "-alh --group-directories-first")
+(load (expand-file-name "format.el" user-emacs-directory) nil (quote nomessage))
+
+;; small quality of life stuff, all built in
+(save-place-mode 1)
+(recentf-mode 1)
+(savehist-mode 1)
+(global-auto-revert-mode 1)
+(electric-pair-mode 1)
