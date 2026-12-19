@@ -1,31 +1,43 @@
-# i3status-rs config
+# i3status-rs config (laptop) - SGI Indigo theme
+# colours come from the bar { colors {} } block in the i3 config
+
+[theme]
+theme = "native"
+
+[theme.overrides]
+warning_fg = "#2b3140"
+warning_bg = "#c9a96e"
+critical_fg = "#2b3140"
+critical_bg = "#c47a6e"
 
 # Wi-Fi status
 [[block]]
 block = "net"
 device = "wlp3s0"
-format = "W: $signal_strength ($ssid) $ip"
+format = " WIFI $ssid $signal_strength $ip "
+interval = 5
 
-# battery status (bat0 and bat1)
+# battery status (bat0 and bat1), turns gold when low and red when critical
 [[block]]
 block = "battery"
 device = "BAT0"
-format = "BAT0: $percentage $power"
+format = " BAT0 $percentage $power "
 
 [[block]]
 block = "battery"
 device = "BAT1"
-format = "BAT1: $percentage $power"
+format = " BAT1 $percentage $power "
 
 # RAM usage
 [[block]]
 block = "memory"
-format = "RAM: $mem_used / $mem_total"
+format = " RAM $mem_used / $mem_total "
+interval = 5
 
-# time/date (YYYY-MM-DD HH:MM:SS)
+# time/date with seconds
 [[block]]
 block = "time"
-interval = 60
+interval = 1
 [block.format]
-full = "$timestamp.datetime(f:'%Y-%m-%d %H:%M:%S') "
-short = "$timestamp.datetime(f:'%H:%M:%S') "
+full = " $timestamp.datetime(f:'%a %d %b %H:%M:%S') "
+short = " $timestamp.datetime(f:'%H:%M:%S') "

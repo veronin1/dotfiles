@@ -1,18 +1,37 @@
-# i3 config (laptop)
+# i3 config (laptop) - SGI Indigo theme
 
 # win key
 set $mod Mod4
 
-# font
-font pango:monospace 14
+# palette
+set $bg      #2b3140
+set $bar     #3d4558
+set $focus   #6b7fa8
+set $unfocus #454d61
+set $text    #f0ead8
+set $dimtext #b0a894
+set $cream   #e6dfcc
+set $gold    #c9a96e
+set $urgent  #c47a6e
 
-# make no gaps by default
+# font (Terminus bitmap, 13.5pt = 18px at 96 dpi)
+font pango:Terminus 13.5
+
+# no gaps on the laptop
 gaps inner 0
 gaps outer 0
 
-# new windows/floating default borders
-new_window normal
-new_float normal
+# titlebars on every window, 2px border
+default_border normal 2
+default_floating_border normal 2
+
+# window colours
+# class                 border   bg       text     indicator child_border
+client.focused          $focus   $focus   $text    $gold     $focus
+client.focused_inactive $unfocus $unfocus $dimtext $unfocus  $unfocus
+client.unfocused        $unfocus $unfocus $dimtext $unfocus  $unfocus
+client.urgent           $urgent  $urgent  $text    $urgent   $urgent
+client.background       $bg
 
 # default URxvt behaviour
 for_window [class="URxvt"] focus
@@ -29,8 +48,8 @@ bindsym $mod+Return exec urxvt
 # kill focused window
 bindsym $mod+Shift+q kill
 
-# app launcher (dmenu)
-bindsym $mod+d exec dmenu_run
+# app launcher (dmenu, themed to match)
+bindsym $mod+d exec --no-startup-id dmenu_run -fn 'Terminus:pixelsize=18' -nb '#2b3140' -nf '#e6dfcc' -sb '#6b7fa8' -sf '#f0ead8'
 
 # window focus
 bindsym $mod+Left focus left
@@ -44,7 +63,7 @@ bindsym $mod+Shift+Right move right
 bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Down move down
 
-# split orientatons (horiz, vert)
+# split orientations (horiz, vert)
 bindsym $mod+h split h
 bindsym $mod+v split v
 
@@ -102,7 +121,7 @@ bindsym $mod+Shift+0 move container to workspace $ws10
 # reload, restart, exit i3
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m "Exit i3?" -B 'Yes' 'i3-msg exit'"
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'"
 
 # resize mode
 bindsym $mod+r mode "resize"
@@ -119,11 +138,30 @@ mode "resize" {
 }
 
 bar {
-    font pango:monospace 14
+    font pango:Terminus 13.5
     status_command i3status-rs ~/.config/i3status-rs/config.toml
     position top
+    separator_symbol " | "
+    padding 2px 4px
+    workspace_min_width 24
+
+    colors {
+        background $bar
+        statusline $cream
+        separator  #7a8296
+
+        # class            border   bg       text
+        focused_workspace  $focus   $focus   $text
+        active_workspace   $unfocus $unfocus $cream
+        inactive_workspace $bar     $bar     $dimtext
+        urgent_workspace   $urgent  $urgent  $text
+        binding_mode       $gold    $gold    $bg
+    }
 }
 
 # startup applications
-exec_always --no-startup-id xss-lock -- i3lock
-exec_always autotiling
+exec --no-startup-id xss-lock -- i3lock -c 2b3140
+exec_always --no-startup-id autotiling
+
+# background (tiled SGI pattern, needs feh)
+exec_always --no-startup-id feh --no-fehbg --bg-tile ~/.local/share/wallpapers/sgi-indigo-tile.png
