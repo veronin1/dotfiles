@@ -1,0 +1,41 @@
+# Alacritty - SGI Indigo theme
+
+[window]
+padding = { x = 8, y = 6 }
+
+[font]
+normal = { family = "Terminus", style = "Regular" }
+bold = { family = "Terminus", style = "Bold" }
+size = 9.0   # laptop screen is denser, try 8.0 or 10.0 if it looks off
+
+[colors.primary]
+background = "#2b3140"
+foreground = "#e6dfcc"
+
+[colors.cursor]
+text = "#2b3140"
+cursor = "#c9a96e"
+
+[colors.selection]
+text = "#f0ead8"
+background = "#6b7fa8"
+
+[colors.normal]
+black   = "#1f2430"
+red     = "#c47a6e"
+green   = "#8fae8a"
+yellow  = "#c9a96e"
+blue    = "#6b7fa8"
+magenta = "#a58aa8"
+cyan    = "#7fa8a0"
+white   = "#d8d0bc"
+
+[colors.bright]
+black   = "#4a5266"
+red     = "#d8968a"
+green   = "#a8c4a2"
+yellow  = "#dcc08a"
+blue    = "#8a9cc4"
+magenta = "#bea4c0"
+cyan    = "#9cc2ba"
+white   = "#f0ead8"

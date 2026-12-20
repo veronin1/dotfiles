@@ -17,7 +17,7 @@ device = "wlp3s0"
 format = " WIFI $ssid $signal_strength $ip "
 interval = 5
 
-# battery status (bat0 and bat1), turns gold when low and red when critical
+# battery status (bat0 and bat1), gold when low, red when critical
 [[block]]
 block = "battery"
 device = "BAT0"
@@ -33,6 +33,13 @@ format = " BAT1 $percentage $power "
 block = "memory"
 format = " RAM $mem_used / $mem_total "
 interval = 5
+
+# Sound
+[[block]]
+block = "sound"
+driver = "auto"
+step_width = 5
+format = " VOL $volume "
 
 # time/date with seconds
 [[block]]

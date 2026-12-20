@@ -14,12 +14,19 @@ set $cream   #e6dfcc
 set $gold    #c9a96e
 set $urgent  #c47a6e
 
-# font (Terminus bitmap, 13.5pt = 18px at 96 dpi)
+# font (Terminus bitmap, 13.5pt = 18px)
 font pango:Terminus 13.5
 
-# no gaps on the laptop
+# gaps
 gaps inner 0
 gaps outer 0
+
+bindsym $mod+minus       gaps inner all minus 5
+bindsym $mod+plus        gaps inner all plus  5
+bindsym $mod+Shift+minus gaps outer all minus 5
+bindsym $mod+Shift+plus  gaps outer all plus  5
+
+smart_borders on
 
 # titlebars on every window, 2px border
 default_border normal 2
@@ -33,23 +40,29 @@ client.unfocused        $unfocus $unfocus $dimtext $unfocus  $unfocus
 client.urgent           $urgent  $urgent  $text    $urgent   $urgent
 client.background       $bg
 
-# default URxvt behaviour
-for_window [class="URxvt"] focus
-
 # floating modifier
 floating_modifier $mod
 
 # tiling drag
 tiling_drag modifier titlebar
 
-# terminal (rxvt-unicode)
-bindsym $mod+Return exec urxvt
+# terminal (Alacritty)
+bindsym $mod+Return exec alacritty
 
 # kill focused window
 bindsym $mod+Shift+q kill
 
-# app launcher (dmenu, themed to match)
-bindsym $mod+d exec --no-startup-id dmenu_run -fn 'Terminus:pixelsize=18' -nb '#2b3140' -nf '#e6dfcc' -sb '#6b7fa8' -sf '#f0ead8'
+# app launcher (Rofi)
+bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons
+
+# screenshot (flameshot, win shift s)
+bindsym $mod+Shift+s exec --no-startup-id flameshot gui -c -s
+
+# IDE (Emacs)
+bindsym $mod+e exec --no-startup-id emacs
+
+# lock screen (Manual)
+bindsym $mod+x exec i3lock -c 2b3140
 
 # window focus
 bindsym $mod+Left focus left
@@ -73,7 +86,7 @@ bindsym $mod+f fullscreen toggle
 # layouts
 bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+# bindsym $mod+e layout toggle split (Replaced by Emacs)
 
 # tiling/floating toggle
 bindsym $mod+Shift+Space floating toggle
@@ -160,8 +173,15 @@ bar {
 }
 
 # startup applications
-exec --no-startup-id xss-lock -- i3lock -c 2b3140
+exec --no-startup-id dbus-update-activation-environment --systemd DISPLAY XDG_CURRENT_DESKTOP
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 2b3140
 exec_always --no-startup-id autotiling
+exec --no-startup-id flameshot
 
-# background (tiled SGI pattern, needs feh)
+# background (tiled SGI pattern)
 exec_always --no-startup-id feh --no-fehbg --bg-tile ~/.local/share/wallpapers/sgi-indigo-tile.png
+
+
+# brightness keys (needs brightnessctl)
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-

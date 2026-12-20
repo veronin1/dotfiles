@@ -1,0 +1,72 @@
+/* SGI Indigo colours on top of Adwaita dark */
+
+* {
+    border-radius: 0;
+}
+
+window, .background {
+    background-color: #2b3140;
+    color: #e6dfcc;
+}
+
+.view, iconview, treeview, textview text, list {
+    background-color: #2b3140;
+    color: #e6dfcc;
+}
+
+.view:selected, iconview:selected, treeview:selected,
+row:selected, *:selected {
+    background-color: #6b7fa8;
+    color: #f0ead8;
+}
+
+headerbar, menubar, toolbar, .toolbar, statusbar,
+.sidebar, placessidebar, placessidebar list, placessidebar row {
+    background-color: #3d4558;
+    color: #e6dfcc;
+}
+
+entry {
+    background-color: #2b3140;
+    color: #e6dfcc;
+    border-color: #4a5266;
+}
+
+button {
+    background-image: none;
+    background-color: #454d61;
+    color: #e6dfcc;
+    border-color: #2b3140;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: #6b7fa8;
+    color: #f0ead8;
+}
+
+menu, .menu, popover, popover.background {
+    background-color: #3d4558;
+    color: #e6dfcc;
+}
+
+menuitem:hover {
+    background-color: #6b7fa8;
+    color: #f0ead8;
+}
+
+/* tabs, dialogs and lists (mostly gtk4 apps) */
+notebook, notebook > stack, stack, scrolledwindow, viewport,
+frame, columnview, listview, dialog, window.dialog {
+    background-color: #2b3140;
+    color: #e6dfcc;
+}
+
+notebook > header {
+    background-color: #3d4558;
+}
+
+notebook > header tab:checked {
+    color: #f0ead8;
+    box-shadow: inset 0 -2px #c9a96e;
+}

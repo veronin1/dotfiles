@@ -1,0 +1,7 @@
+configuration {
+    font: "Terminus 13.5";
+    show-icons: true;
+    display-drun: "run";
+}
+
+@theme "~/.config/rofi/sgi-indigo.rasi"

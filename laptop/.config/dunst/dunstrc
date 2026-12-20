@@ -1,0 +1,41 @@
+# dunst - SGI Indigo theme
+
+[global]
+    monitor = 0
+    follow = mouse
+    origin = top-right
+    offset = (12, 40)
+    width = 360
+    height = (0, 300)
+
+    font = Terminus 12
+    format = "<b>%s</b>\n%b"
+    markup = full
+    alignment = left
+
+    padding = 8
+    horizontal_padding = 10
+    frame_width = 2
+    separator_height = 2
+    separator_color = frame
+    corner_radius = 0
+    icon_position = left
+    max_icon_size = 32
+
+[urgency_low]
+    background = "#2b3140"
+    foreground = "#b0a894"
+    frame_color = "#454d61"
+    timeout = 5
+
+[urgency_normal]
+    background = "#2b3140"
+    foreground = "#e6dfcc"
+    frame_color = "#6b7fa8"
+    timeout = 8
+
+[urgency_critical]
+    background = "#2b3140"
+    foreground = "#f0ead8"
+    frame_color = "#c47a6e"
+    timeout = 0
