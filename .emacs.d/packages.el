@@ -14,8 +14,9 @@
       use-package-always-defer t
       use-package-verbose nil)
 
-;; Theme
+;; Theme (the laptop uses retro.el instead)
 (use-package gruber-darker-theme
+  :if (not my/laptop-p)
   :demand t
   :config
   (load-theme 'gruber-darker t))

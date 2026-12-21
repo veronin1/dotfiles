@@ -26,6 +26,9 @@
       (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file 'noerror 'nomessage)
 
+;; the laptop gets the retro look, the desktop keeps gruber-darker
+(defvar my/laptop-p (string-prefix-p "t480" (system-name)))
+
 (load (expand-file-name "packages.el" user-emacs-directory)
       nil 'nomessage)
 (setq dired-listing-switches "-alh --group-directories-first")
@@ -37,3 +40,7 @@
 (savehist-mode 1)
 (global-auto-revert-mode 1)
 (electric-pair-mode 1)
+
+;; after savehist, which remembers light or dark
+(when my/laptop-p
+  (load (expand-file-name "retro.el" user-emacs-directory) nil 'nomessage))
