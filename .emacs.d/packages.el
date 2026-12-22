@@ -53,6 +53,12 @@
   (make-directory org-roam-directory t)
   (org-roam-db-autosync-mode 1))
 
+;; PDFs, with continuous scrolling
+(use-package pdf-tools
+  :init
+  (pdf-loader-install)
+  :hook (pdf-view-mode . pdf-view-roll-minor-mode))
+
 ;; Completion and diagnostics
 (use-package company
   :hook (prog-mode . company-mode)
